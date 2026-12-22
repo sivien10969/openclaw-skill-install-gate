@@ -1,0 +1,10 @@
+$ node ./src/cli.js check examples/caution-skill --mcp examples/caution-skill/mcp.json
+# Skill Install Gate
+
+**Verdict: ⚠️ caution** — Do not auto-install: show the warnings and ask the user to confirm.
+
+Skill scan: 2 file(s), 0 finding(s), risk info.
+
+MCP pre-install card: **caution** — Install with caution — no blockers, but review the warnings.
+
+exit code: 3

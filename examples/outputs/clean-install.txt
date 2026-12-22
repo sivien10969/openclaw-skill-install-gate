@@ -1,0 +1,8 @@
+$ node ./src/cli.js check examples/clean-skill
+# Skill Install Gate
+
+**Verdict: ✅ install** — Safe to install.
+
+Skill scan: 1 file(s), 0 finding(s), risk info.
+
+exit code: 0

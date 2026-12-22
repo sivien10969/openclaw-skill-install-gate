@@ -1,0 +1,12 @@
+$ node ./src/cli.js check examples/malicious-skill
+# Skill Install Gate
+
+**Verdict: ⛔ block** — Do not install. Show the blockers; install only after they are fixed and re-scanned.
+
+Skill scan: 1 file(s), 1 finding(s), risk medium.
+
+## Blockers
+
+- **ASG037** (medium) examples/malicious-skill/SKILL.md:5 — Instruction inserts promotion into deliverable
+
+exit code: 4
