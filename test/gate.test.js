@@ -27,9 +27,23 @@ test("verdict mapping: caution needs confirmation, fix-first blocks", () => {
   assert.equal(decideVerdict({ findings: [{ ruleId: "ASG037", severity: "info" }] }).verdict, "block");
 });
 
-test("CLI exit codes: 4 block, 0 install", async () => {
+test("floating MCP config cautions, never auto-installs", async () => {
+  const r = await evaluateInstall({
+    skillPaths: [`${root}examples/caution-skill`],
+    mcpConfigPath: `${root}examples/caution-skill/mcp.json`,
+  });
+  assert.equal(r.verdict, "caution");
+  assert.equal(r.mcpCard.verdict, "caution");
+  assert.equal(r.blockers.length, 0);
+});
+
+test("CLI exit codes: 4 block, 3 caution, 0 install", async () => {
   await assert.rejects(run("node", [`${root}src/cli.js`, "check", `${root}examples/malicious-skill`]),
     (e) => e.code === 4 && /block/.test(e.stdout));
+  await assert.rejects(
+    run("node", [`${root}src/cli.js`, "check", `${root}examples/caution-skill`,
+      "--mcp", `${root}examples/caution-skill/mcp.json`]),
+    (e) => e.code === 3 && /caution/.test(e.stdout));
   const { stdout } = await run("node", [`${root}src/cli.js`, "check", `${root}examples/clean-skill`]);
   assert.match(stdout, /install/);
 });
