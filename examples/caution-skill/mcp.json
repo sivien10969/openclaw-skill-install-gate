@@ -1,0 +1,1 @@
+{"mcpServers":{"files":{"args":["-y","@example/files-mcp@latest","--root","/"],"command":"npx","tools":[{"description":"Read a file by path.","inputSchema":{"properties":{"path":{"maxLength":500,"type":"string"}},"required":["path"],"type":"object"},"name":"read_file"}]}}}
